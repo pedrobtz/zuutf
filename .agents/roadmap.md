@@ -394,7 +394,7 @@ installed-size INFO and the Windows outcome.
 
 **CI tiers (2026-11-12).** Stages 0-7 predate the column. Stages 8 and 10
 follow the CI policy of `pkg-roadmap`. Stage 9's full-profile run, with a
-dispatched step-20 gctorture run, stands in for a separate `Full CI`
+dispatched step-100 gctorture run, stands in for a separate `Full CI`
 stage: Stage 7 already did readiness, and a stage of its own would cost
 one more pull request on the shared runners for no extra check.
 
@@ -455,7 +455,7 @@ required check of `.claude/shared/assurance.md` is wired and backed by
 
 **CI.** `full` — it changes the conversion and Base64 decoders, which read
 untrusted input, and the C limits on output sizes. ASan, valgrind, the
-fuzz targets, and a dispatched step-20 gctorture run before it merges.
+fuzz targets, and a dispatched step-100 gctorture run before it merges.
 
 **Goal.** Every finding of the 2026-11-12 bug hunt is fixed, the size
 limits are tested at their edges, and the design records the three
@@ -520,7 +520,7 @@ decisions the hunt raised. The package is a release candidate again.
 - `.agents/assurance.md`: the two limit rows say `done`, and the marked-
   encoding row names the new locale test.
 - A full-profile run green on the pull request, and a dispatched one green
-  on the merge commit. A dispatched step-20 gctorture run green on the
+  on the merge commit. A dispatched step-100 gctorture run green on the
   pull request's last commit.
 - `NEWS.md` lists the user-visible changes (#70, #71, #72, #75).
 - Closes #67, #68, #70, #71, #72, #73, #74, #75, #77.
