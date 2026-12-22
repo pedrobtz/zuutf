@@ -217,7 +217,7 @@ The package's own workflows (design §10, §12):
   C++17 under `-Werror` (alignment rule R10.4). Its `test-threads.R` checks
   the header's "any thread" rule (design §7, #85).
 - `hardening.yaml`: canaries, libFuzzer (five minutes a target on pull
-  requests and pushes, an hour nightly and on dispatch) and the zufast
+  requests and pushes, an hour weekly and on dispatch) and the zufast
   oracle on every kernel.
 - `benchmarks.yaml`: on dispatch or the `benchmarks` label only; not a gate.
 - `pkgdown.yaml`: the site.
@@ -225,6 +225,13 @@ The package's own workflows (design §10, §12):
   tags the submitted commit and opens the `.9000` bump (shared
   `workflow.md`). `CRAN-SUBMISSION` is committed, and ignored only by
   `.Rbuildignore`.
+
+Main is checked weekly: `R-CMD-check.yaml`, `coverage.yaml`,
+`hardening.yaml`, `native-checks.yaml`, `vendor.yaml` run on Sundays between
+01:22 and 01:42 UTC, five minutes apart, in the package's own slot of the
+portfolio's weekend window. The `schedule:` triggers were removed on
+2026-11-15, while the repository was private and Actions minutes were
+metered, and restored on 2026-12-22 now that it is public.
 
 ## Vendored native code
 
