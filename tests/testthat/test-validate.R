@@ -10,7 +10,7 @@ test_that("utf_valid() agrees with validUTF8() on the UTF-8 stress test", {
   expect_gt(sum(expected), 100L)
   expect_identical(utf_valid(lines), expected)
   expect_identical(utf_valid(vapply(lines, utf8_string, "")), expected)
-  for_each_kernel(expect_identical(utf_valid(lines), expected, info = kernel))
+  on_kernels(expect_identical(utf_valid(lines), expected, info = kernel))
 })
 
 test_that("utf_valid() agrees with validUTF8() on 10,000 random byte strings", {
@@ -66,7 +66,7 @@ test_that("utf_error_at() gives the first error's offset in bytes", {
   # past a 64-byte block
   b <- c(charToRaw(strrep("a", 100)), bytes(0xe2, 0x82))
   expect_identical(utf_error_at(b), 101L)
-  for_each_kernel(expect_identical(utf_error_at(b), 101L, info = kernel))
+  on_kernels(expect_identical(utf_error_at(b), 101L, info = kernel))
 })
 
 test_that("a matching byte-order mark is skipped and offsets start after it", {
