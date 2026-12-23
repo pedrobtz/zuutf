@@ -93,7 +93,7 @@ test_that("the fixtures in every encoding decode to the sample text", {
     utf_decode(read_fixture("sample.utf32be.txt"), "UTF-32"),
     text
   )
-  for_each_kernel(
+  on_kernels(
     expect_identical(
       utf_decode(read_fixture("sample.utf16le-bom.txt")),
       text,
@@ -315,7 +315,7 @@ test_that("UTF-8 replacement follows the WHATWG decoder on the stress test", {
     utf_convert(input, "UTF-8", "UTF-8", invalid = "replace"),
     expected
   )
-  for_each_kernel(
+  on_kernels(
     expect_identical(
       utf_convert(input, "UTF-8", "UTF-8", invalid = "replace"),
       expected,

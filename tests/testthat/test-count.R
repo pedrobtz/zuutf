@@ -14,7 +14,7 @@ test_that("utf_count() agrees with nchar() on valid text", {
   expect_identical(utf_count(lapply(texts, utf16be), "UTF-16BE"), expected)
   expect_identical(utf_count(lapply(texts, utf32le), "UTF-32LE"), expected)
   expect_identical(utf_count(lapply(texts, utf32be), "UTF-32BE"), expected)
-  for_each_kernel(
+  on_kernels(
     expect_identical(
       utf_count(lapply(texts, utf16le), "UTF-16LE"),
       expected,
