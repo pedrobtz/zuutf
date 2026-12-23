@@ -50,7 +50,7 @@ test_that("every WHATWG forgiving-base64 vector decodes or fails as specified", 
     got <- tryCatch(base64_decode(input), zuutf_base64_error = function(e) NULL)
     expect_identical(got, expected, info = v$input_hex[[i]])
   }
-  for_each_kernel({
+  on_kernels({
     for (i in seq_len(nrow(v))) {
       input <- hex_raw(v$input_hex[[i]])
       if (is.null(input)) {

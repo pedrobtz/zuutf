@@ -19,6 +19,13 @@ cat(sprintf(
   sum(res$failed),
   sum(res$skipped)
 ))
+# The slowest tests, by file, so a budget overrun names its cause.
+by_file <- sort(tapply(res$real, res$file, sum), decreasing = TRUE)
+cat("Slowest files (s):\n")
+print(round(utils::head(by_file, 8L), 2))
+slow <- res[order(-res$real), c("file", "test", "real")]
+cat("Slowest tests (s):\n")
+print(utils::head(slow, 12L), digits = 3, row.names = FALSE)
 summary <- Sys.getenv("GITHUB_STEP_SUMMARY")
 if (nzchar(summary)) {
   cat(
